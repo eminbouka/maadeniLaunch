@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إطلاق النظام المتكامل | Lancement du Système</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero-section" class="hero-section">
+        <!-- Animated Background Elements -->
+        <div class="background-elements">
+            <canvas id="neuron-canvas"></canvas>
+            <div class="binary-code" id="binary-code"></div>
+        </div>
+
+        <!-- Logo -->
+        <div class="logo-container">
+            <img src="LOGO VERSION LOGIN MOBILE.png" alt="MA'ADENI Logo" class="logo-image">
+        </div>
+
+        <!-- Title Section -->
+        <div class="title-container">
+            <h1 class="arabic-title">الإطلاقة الرسمية للنظام المعلوماتي المندمج "مَعْدَني"</h1>
+            <h2 class="french-title">Lancement officiel du système d'information intégré MA'ADENI</h2>
+        </div>
+
+        <!-- Launch Button -->
+        <div class="button-container">
+            <button id="launch-btn" class="launch-button">
+                <span class="arabic-text">إطلاق</span>
+                <span class="french-text">Lancer</span>
+            </button>
+        </div>
+
+        <!-- Countdown Timer (hidden initially) -->
+        <div id="countdown-container" class="countdown-container hidden">
+            <div class="countdown-circle">
+                <div class="countdown-number" id="countdown-number">10</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Celebration Section (hidden initially) -->
+    <section id="celebration-section" class="celebration-section hidden">
+        <!-- Confetti Canvas -->
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- Logo -->
+        <div class="celebration-logo-container">
+            <img src="LOGO VERSION LOGIN MOBILE.png" alt="MA'ADENI Logo" class="celebration-logo-image">
+        </div>
+
+        <!-- Headline -->
+        <div class="celebration-headline">
+            <h1 class="celebration-arabic-title">تم إطلاق النظام المعلوماتي المندمج "مَعْدَني"</h1>
+            <h2 class="celebration-french-title">Le système d'information intégré MA'ADENI est lancé</h2>
+        </div>
+
+        <!-- QR Code and Download Section -->
+        <div class="content-row">
+            <!-- QR Code with Badges -->
+            <div class="qr-code-container">
+                <canvas id="qr-code-canvas"></canvas>
+            </div>
+
+            <!-- Text Section -->
+            <div class="download-section">
+                <p class="download-text">
+                    مَعْدَني متاح الآن على
+                </p>
+                <p class="download-text-fr">
+                    MA'adeni est maintenant disponible sur:
+                </p>
+                <p class="url-display">
+                    <span class="url">maadeni.maaden.gov.mr</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
