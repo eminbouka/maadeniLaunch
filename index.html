@@ -9,6 +9,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
+    <!-- Fullscreen Button -->
+    <button id="fullscreen-btn" class="fullscreen-button" aria-label="Toggle fullscreen">
+        <svg class="fullscreen-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+        </svg>
+    </button>
+
     <!-- Hero Section -->
     <section id="hero-section" class="hero-section">
         <!-- Animated Background Elements -->
@@ -24,7 +31,7 @@
 
         <!-- Title Section -->
         <div class="title-container">
-            <h1 class="arabic-title">الإطلاقة الرسمية للنظام المعلوماتي المندمج "مَعْدَني"</h1>
+            <h1 class="arabic-title">الإطلاق الرسمي للنظام المعلوماتي المندمج "مَعْدَني"</h1>
             <h2 class="french-title">Lancement officiel du système d'information intégré MA'ADENI</h2>
         </div>
 
@@ -39,7 +46,7 @@
         <!-- Countdown Timer (hidden initially) -->
         <div id="countdown-container" class="countdown-container hidden">
             <div class="countdown-circle">
-                <div class="countdown-number" id="countdown-number">10</div>
+                <div class="countdown-number" id="countdown-number">5</div>
             </div>
         </div>
     </section>
@@ -64,7 +71,7 @@
         <div class="content-row">
             <!-- QR Code with Badges -->
             <div class="qr-code-container">
-                <canvas id="qr-code-canvas"></canvas>
+                <img id="qr-code-image" src="image.png" alt="QR Code" class="qr-code-image">
             </div>
 
             <!-- Text Section -->
@@ -73,16 +80,101 @@
                     مَعْدَني متاح الآن على
                 </p>
                 <p class="download-text-fr">
-                    MA'adeni est maintenant disponible sur:
+                    MA'ADENI est maintenant disponible sur:
                 </p>
                 <p class="url-display">
-                    <span class="url">maadeni.maaden.gov.mr</span>
+                    <span class="url">maadeni.maaden.mr</span>
                 </p>
             </div>
         </div>
     </section>
 
-    <script src="script.js"></script>
+    <script src="script.js" type="text/javascript"></script>
+    <script>
+        // Fallback to ensure button works even if script loads late
+        window.addEventListener('load', function() {
+            const btn = document.getElementById('launch-btn');
+            if (btn && !btn.hasAttribute('data-listener-attached')) {
+                btn.setAttribute('data-listener-attached', 'true');
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (typeof startCountdown === 'function') {
+                        startCountdown();
+                    } else {
+                        console.error('startCountdown function not available');
+                    }
+                });
+            }
+        });
+
+        // Fullscreen functionality
+        (function() {
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const fullscreenIcon = fullscreenBtn.querySelector('.fullscreen-icon');
+            
+            function toggleFullscreen() {
+                if (!document.fullscreenElement && !document.webkitFullscreenElement && 
+                    !document.mozFullScreenElement && !document.msFullscreenElement) {
+                    // Enter fullscreen - try to minimize notification by using element instead of document
+                    const heroSection = document.getElementById('hero-section');
+                    if (heroSection) {
+                        if (heroSection.requestFullscreen) {
+                            heroSection.requestFullscreen().catch(err => {
+                                // Fallback to document if element fullscreen fails
+                                if (document.documentElement.requestFullscreen) {
+                                    document.documentElement.requestFullscreen();
+                                } else if (document.documentElement.webkitRequestFullscreen) {
+                                    document.documentElement.webkitRequestFullscreen();
+                                } else if (document.documentElement.mozRequestFullScreen) {
+                                    document.documentElement.mozRequestFullScreen();
+                                } else if (document.documentElement.msRequestFullscreen) {
+                                    document.documentElement.msRequestFullscreen();
+                                }
+                            });
+                        } else if (document.documentElement.requestFullscreen) {
+                            document.documentElement.requestFullscreen();
+                        } else if (document.documentElement.webkitRequestFullscreen) {
+                            document.documentElement.webkitRequestFullscreen();
+                        } else if (document.documentElement.mozRequestFullScreen) {
+                            document.documentElement.mozRequestFullScreen();
+                        } else if (document.documentElement.msRequestFullscreen) {
+                            document.documentElement.msRequestFullscreen();
+                        }
+                    }
+                } else {
+                    // Exit fullscreen
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.mozCancelFullScreen) {
+                        document.mozCancelFullScreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
+                }
+            }
+
+            fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+            // Update icon based on fullscreen state
+            document.addEventListener('fullscreenchange', updateIcon);
+            document.addEventListener('webkitfullscreenchange', updateIcon);
+            document.addEventListener('mozfullscreenchange', updateIcon);
+            document.addEventListener('MSFullscreenChange', updateIcon);
+
+            function updateIcon() {
+                const isFullscreen = !!(document.fullscreenElement || document.webkitFullscreenElement || 
+                                       document.mozFullScreenElement || document.msFullscreenElement);
+                if (isFullscreen) {
+                    fullscreenIcon.innerHTML = '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>';
+                } else {
+                    fullscreenIcon.innerHTML = '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>';
+                }
+            }
+        })();
+    </script>
 </body>
 </html>
 

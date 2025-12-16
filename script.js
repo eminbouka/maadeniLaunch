@@ -137,9 +137,9 @@ function startCountdown() {
     titleContainer.classList.add('hidden');
     countdownContainer.classList.remove('hidden');
     
-    let count = 10;
+    let count = 5;
     countdownNumber.textContent = count;
-    playRockSound(); // Play sound for initial 10
+    playRockSound(); // Play sound for initial 5
     
     const countdownInterval = setInterval(() => {
         count--;
@@ -236,65 +236,13 @@ function createConfetti() {
     });
 }
 
-// Generate QR Code
+// Generate QR Code - now just ensures the image is loaded
 function generateQRCode() {
-    const canvas = document.getElementById('qr-code-canvas');
-    const url = 'https://maadeni.maaden.gov.mr';
-    
-    // Use a simple QR code library approach or API
-    // For now, we'll use a QR code API service
-    const qrSize = 300;
-    canvas.width = qrSize;
-    canvas.height = qrSize;
-    
-    // Use QR Server API to generate QR code
-    const qrImage = new Image();
-    qrImage.crossOrigin = 'anonymous';
-    qrImage.onload = function() {
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(qrImage, 0, 0, qrSize, qrSize);
-    };
-    qrImage.onerror = function() {
-        // Fallback: Draw a simple QR-like pattern
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(0, 0, qrSize, qrSize);
-        
-        // Draw QR code pattern manually (simplified)
-        const moduleSize = 20;
-        const pattern = [
-            [1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1],
-            [1,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,1],
-            [1,0,1,1,1,0,1,0,0,0,1,0,1,1,1,0,1],
-            [1,0,1,1,1,0,1,0,1,0,1,0,1,1,1,0,1],
-            [1,0,1,1,1,0,1,0,0,0,1,0,1,1,1,0,1],
-            [1,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,1],
-            [1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1],
-            [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],
-            [1,0,1,0,1,1,1,1,0,1,1,1,1,0,1,0,1],
-            [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],
-            [1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1],
-            [1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1],
-            [1,0,1,1,1,0,1,0,1,0,1,0,1,1,1,0,1],
-            [1,0,1,1,1,0,1,0,0,0,1,0,1,1,1,0,1],
-            [1,0,1,1,1,0,1,0,1,0,1,0,1,1,1,0,1],
-            [1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1],
-            [1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1]
-        ];
-        
-        ctx.fillStyle = '#ffffff';
-        for (let y = 0; y < pattern.length; y++) {
-            for (let x = 0; x < pattern[y].length; x++) {
-                if (pattern[y][x] === 1) {
-                    ctx.fillRect(x * moduleSize, y * moduleSize, moduleSize, moduleSize);
-                }
-            }
-        }
-    };
-    
-    // Try to load QR code from API
-    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=${qrSize}x${qrSize}&data=${encodeURIComponent(url)}`;
+    const qrImage = document.getElementById('qr-code-image');
+    if (qrImage) {
+        // Image is already in HTML, just ensure it's visible
+        qrImage.style.display = 'block';
+    }
 }
 
 // Show Celebration Section
@@ -315,11 +263,37 @@ function showCelebration() {
 }
 
 // Event Listeners
+function attachButtonHandler() {
+    const launchBtn = document.getElementById('launch-btn');
+    if (launchBtn) {
+        // Remove any existing listeners by cloning
+        if (!launchBtn.hasAttribute('data-handler-attached')) {
+            launchBtn.setAttribute('data-handler-attached', 'true');
+            launchBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Button clicked!');
+                if (typeof startCountdown === 'function') {
+                    startCountdown();
+                } else {
+                    console.error('startCountdown function not available');
+                }
+            });
+            console.log('Button event listener attached successfully');
+        }
+    } else {
+        console.error('Launch button not found!');
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initBinaryCode();
     initNeurons();
-    
-    const launchBtn = document.getElementById('launch-btn');
-    launchBtn.addEventListener('click', startCountdown);
+    attachButtonHandler();
+});
+
+// Also try on window load as fallback
+window.addEventListener('load', () => {
+    attachButtonHandler();
 });
 
